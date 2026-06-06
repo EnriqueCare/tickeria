@@ -5,7 +5,6 @@
 </template>
 
 <style>
-/* Unos estilos base rápidos para que todo se vea limpio desde el inicio */
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
