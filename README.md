@@ -1,68 +1,87 @@
-# 🎫 Tickeria - Ticket Management System
+## 🛠️ Prerequisites
 
-Tickeria is a Full Stack application designed to manage workflows using a dynamic Kanban board. It allows the creation of tickets categorized by priority and client, as well as their interactive movement across different physical states of progress.
+Before getting started, make sure you have the following tools installed on your system:
 
-## 🛠️ Architecture and Tech Stack
+* [Git](https://git-scm.com/)
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) (must be open and running)
 
-The project is divided into a three-tier ecosystem:
-
-1. **Database (Storage)**: MySQL 8.0 running inside an isolated **Docker** container.
-2. **Backend (Core)**: **Java 21** with **Spring Boot 4.x** and Hibernate/Spring Data JPA for secure persistence.
-3. **Frontend (Interface)**: **Vue 3** (Composition API) managed with **Vite**, styled with **Tailwind CSS**, and connected via **Axios**.
+> **Note:** It is not necessary to have Java, Node.js, Maven, or MySQL installed natively. The entire environment runs isolated inside Docker containers.
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 Installation and Setup Instructions
 
-To spin up the entire ecosystem locally, run the following commands in order:
+Follow these simple steps to spin up the entire application on your local machine:
 
-### 1. Database (Docker)
-Go to the root directory of the project and start the container in background mode:
-```bash
-docker compose up -d
+### 1. Clone the repository
+Open your terminal and clone the project from GitHub:
 
 ```
-2. Backend (Java Spring Boot)
-Open the project in your IDE (VS Code), navigate to TickeriaBackendApplication.java, and run it in Run or Debug mode.
-The REST API will be safely listening on http://localhost:8080.
+git clone [https://github.com/EnriqueCare/tickeria.git](https://github.com/EnriqueCare/tickeria.git)
+cd tickeria
+```
+2. Run the project with Docker
+Run the following command in the root folder of the project to build the images and start all services (Database, Backend, and Frontend):
+```
+docker compose up --build
+```
+🌐 Application Access Points
+Once the console logs show that all services are up and running, you can access the following modules from your browser or database client:
 
-3. Frontend (Vue.js)
-Open a new terminal, navigate to the frontend folder, and start the Vite development server:
+Frontend (Web Application): http://localhost:5173
 
-cd tickeria-frontend
-npm run dev
+Backend (REST API): http://localhost:8080/api/tickets
 
+Database (MySQL): Available at localhost:3307 (for tools like Navicat or DBeaver)
 
+🛑 Stop the Application
+To shut down and remove the running containers, open a terminal in the project folder and run:
+```
+docker compose down
+```
 
-Español
-# # 🎫 Tickeria - Sistema de Gestión de Tickets 
+## 🛠️ Requisitos Previos
 
-Tickeria es una aplicación Full Stack diseñada para gestionar flujos de trabajo mediante un tablero Kanban dinámico. Permite la creación de tickets clasificados por prioridad y cliente, así como su movimiento interactivo entre diferentes estados físicos de progreso.
+Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en tu sistema:
 
-## 🛠️ Arquitectura y Tecnologías
+* [Git](https://git-scm.com/)
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) (debe estar abierto y en ejecución)
 
-El proyecto está dividido en un ecosistema de tres capas:
-
-1. **Base de Datos (Almacenamiento)**: MySQL 8.0 corriendo en un contenedor aislado de **Docker**.
-2. **Backend (Cerebro)**: **Java 21** con **Spring Boot 4.x** e Hibernate/Spring Data JPA para la persistencia segura.
-3. **Frontend (Interfaz)**: **Vue 3** (Composition API) administrado con **Vite**, estilizado con **Tailwind CSS** y conectado mediante **Axios**.
+> **Nota:** No es necesario tener instalado Java, Node.js, Maven ni MySQL de forma nativa. Todo el entorno corre de manera aislada dentro de contenedores de Docker.
 
 ---
+ESPAÑOL
+## 🚀 Instrucciones de Instalación y Ejecución
 
-## 🚀 Guía de Encendido Rápido
+Sigue estos sencillos pasos para levantar la aplicación completa en tu máquina local:
 
-Para levantar todo el ecosistema localmente, ejecuta los siguientes comandos en orden:
+### 1. Clonar el repositorio
+Abre tu terminal y clona el proyecto desde GitHub:
 
-### 1. Base de Datos (Docker)
-Entra a la raíz del proyecto y arranca el contenedor en segundo plano:
-```bash
-docker compose up -d
+```
+git clone [https://github.com/EnriqueCare/tickeria.git](https://github.com/EnriqueCare/tickeria.git)
+cd tickeria
 
-2. Backend (Java Spring Boot)
-Abre el proyecto en tu IDE (VS Code), navega hasta TickeriaBackendApplication.java y ejecuta el modo Run o Debug.
-La API REST estará escuchando de forma segura en http://localhost:8080.
 
-3. Frontend (Vue.js)
-Abre una terminal nueva, muévete a la carpeta de la interfaz e inicia el servidor de desarrollo de Vite:
-cd tickeria-frontend
-npm run dev
+```
+
+2. Levantar el proyecto con Docker
+Ejecuta el siguiente comando en la raíz del proyecto para construir las imágenes e iniciar todos los servicios (Base de Datos, Backend y Frontend):
+```
+
+docker compose up --build
+
+```
+🌐 Accesos a la Aplicación
+Una vez que la consola muestre que los servicios están corriendo correctamente, puedes acceder a los siguientes módulos desde tu navegador:
+
+Frontend (Aplicación Web): http://localhost:5173 (o http://localhost:80, según tu puerto configurado)
+
+Backend (API REST): http://localhost:8080/api/tickets
+
+Base de Datos (MySQL): Disponible en localhost:3306
+
+🛑 Detener la Aplicación
+Para apagar y remover los contenedores en ejecución, abre una terminal en la carpeta del proyecto y ejecuta: 
+```
+docker compose down
